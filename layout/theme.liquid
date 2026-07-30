@@ -1,0 +1,13 @@
+<head>
+    {%- capture header_scripts -%}
+      {{ content_for_header }}
+    {%- endcapture -%}
+    {%- render 'header-scripts', content: header_scripts, unload_apps: true, remove_apps: remove_apps -%}
+</head>
+
+<body>
+    {{ content_for_layout }}
+
+
+    {%- render 'delay-load', urls: urls, snippets: '', on_delay_load: on_delay_load, load_apps: true, delay: 1000, delay_load: true -%}
+</body>
